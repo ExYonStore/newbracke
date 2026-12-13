@@ -1,0 +1,96 @@
+'use strict';
+
+const crypto = require('node:crypto');
+
+const COOKIE_NAME = '__Host-tc_admin_session';
+const SESSION_SECONDS = 8 * 60 * 60;
+
+function sendJson(res, status, payload, extraHeaders = {}) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  for (const [key, value] of Object.entries(extraHeaders)) res.setHeader(key, value);
+  res.status(status).json(payload);
+}
+
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a ?? ''), 'utf8');
+  const right = Buffer.from(String(b ?? ''), 'utf8');
+  if (left.length !== right.length) return false;
+  return crypto.timingSafeEqual(left, right);
+}
+
+function isSameOrigin(req) {
+  const origin = req.headers.origin;
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const proto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  if (!origin || !host) return false;
+  return safeEqual(origin, `${proto}://${host}`);
+}
+
+function readCookie(req, name) {
+  const raw = req.headers.cookie || '';
+  for (const part of raw.split(';')) {
+    const index = part.indexOf('=');
+    if (index < 0) continue;
+    const key = part.slice(0, index).trim();
+    if (key === name) return part.slice(index + 1).trim();
+  }
+  return '';
+}
+
+function configurationError() {
+  if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
+    return 'Environment Variable ADMIN_USERNAME dan ADMIN_PASSWORD belum diatur di Vercel.';
+  }
+  if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+    return 'AUTH_SECRET belum diatur atau terlalu pendek. Gunakan minimal 32 karakter acak.';
+  }
+  return null;
+}
+
+function createSessionToken() {
+  const expiresAt = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
+  const payload = Buffer.from(JSON.stringify({ exp: expiresAt })).toString('base64url');
+  const signature = crypto.createHmac('sha256', process.env.AUTH_SECRET).update(payload).digest('base64url');
+  return `${payload}.${signature}`;
+}
+
+function verifySessionToken(token) {
+  if (!token || !process.env.AUTH_SECRET) return false;
+  const parts = token.split('.');
+  if (parts.length !== 2) return false;
+  const [payload, signature] = parts;
+  const expected = crypto.createHmac('sha256', process.env.AUTH_SECRET).update(payload).digest('base64url');
+  if (!safeEqual(signature, expected)) return false;
+  try {
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    return Number.isFinite(decoded.exp) && decoded.exp > Math.floor(Date.now() / 1000);
+  } catch (_) {
+    return false;
+  }
+}
+
+function hasAdminSession(req) {
+  return verifySessionToken(readCookie(req, COOKIE_NAME));
+}
+
+function setSessionCookie(res) {
+  const value = `${COOKIE_NAME}=${createSessionToken()}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}`;
+  res.setHeader('Set-Cookie', value);
+}
+
+function clearSessionCookie(res) {
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+}
+
+module.exports = {
+  COOKIE_NAME,
+  SESSION_SECONDS,
+  sendJson,
+  safeEqual,
+  isSameOrigin,
+  configurationError,
+  hasAdminSession,
+  setSessionCookie,
+  clearSessionCookie,
+};
