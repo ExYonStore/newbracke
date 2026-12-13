@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tournament Center</title>
+<style>
+:root{--bg:#080e18;--side:#0d1725;--panel:#111f30;--panel2:#17283d;--line:#2b4058;--text:#edf4fc;--muted:#91a4ba;--cyan:#42d9d0;--gold:#e9bd5b;--green:#65dfa0;--red:#f07979}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:238px 1fr}.sidebar{background:#0a1421;border-right:1px solid #203249;padding:22px 14px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;gap:10px;align-items:center;padding:0 8px}.brandmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#42d9d0,#197c89);display:grid;place-items:center;color:#06141c;font-size:19px;font-weight:900}.brand b{letter-spacing:.07em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em}.navlabel{font-size:10px;color:#6f849c;letter-spacing:.17em;padding:0 10px;margin:5px 0}.nav button{width:100%;border:0;background:transparent;color:#aebed0;text-align:left;padding:11px 12px;border-radius:8px;margin:2px 0;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:#172a40;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:18px;text-align:center;color:var(--cyan)}.sidefoot{margin-top:auto;background:#111f30;border:1px solid #263b52;border-radius:10px;padding:12px;font-size:11px;color:var(--muted)}
+main{min-width:0}.topbar{height:68px;border-bottom:1px solid #203249;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b1522}.crumb{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid #344a63;color:#b7c8da;background:#132238;border-radius:30px;padding:7px 11px;font-size:11px}.btn{border:1px solid #354d68;color:var(--text);background:#172940;border-radius:7px;padding:9px 12px;font-weight:650}.btn:hover{filter:brightness(1.15)}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06141b}.btn.gold{background:#3b301b;border-color:#77602e;color:#f4d58c}.btn.danger{background:#351e26;border-color:#69343d;color:#ffb0b0}.content{padding:25px 28px 55px;max-width:1600px;margin:auto}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.2em}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}.heading h1{font-size:27px;margin:5px 0 2px}.heading p{color:var(--muted);margin:0;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.panel{background:linear-gradient(145deg,#142338,#0f1b2b);border:1px solid #263c54;border-radius:12px}.stat{padding:15px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;margin-top:6px}.stat small{color:#7f94ab;font-size:10px}.panel{padding:16px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.panelhead h2{font-size:14px;margin:0;letter-spacing:.05em}.muted{color:var(--muted)}.game-select,.field{background:#091522;border:1px solid #30465f;color:var(--text);border-radius:7px;padding:9px}.field{width:100%;min-width:0}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.formgroup label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.teamgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.teamrow{display:flex;gap:7px;align-items:center;background:#0b1726;border:1px solid #273c53;padding:7px;border-radius:8px}.teamrow .num{color:#70869f;font-size:10px;width:18px}.teamrow input{min-width:0;flex:1;background:transparent;border:0;color:var(--text);outline:none}.bracket-scroll{overflow:auto;padding:8px 2px 16px}.bracket-sheet{position:relative;display:block;flex:none;width:max-content;min-width:1120px;height:720px;background:#0c1725;border:1px solid #273c53;border-radius:10px;overflow:hidden}.bracket-canvas{isolation:isolate}.connector{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.connector path{fill:none;stroke:#7895b5;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:round;vector-effect:non-scaling-stroke}.connector path.goldline{stroke:#d1a84d}.connector circle{fill:#91aac4}.match .slot input:disabled{opacity:.35;cursor:not-allowed;background:#172536}.team-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bracket-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bracket-scroll{max-width:100%;overscroll-behavior-x:contain}.bracket-sheet:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#21334a33 1px,transparent 1px),linear-gradient(90deg,#21334a33 1px,transparent 1px);background-size:28px 28px;opacity:.25}.stage{position:absolute;z-index:2;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.13em;border-bottom:1px solid #39536e;padding:7px 9px;background:#102239}.stage.lowerstage{color:var(--gold)}.match{position:absolute;z-index:4;width:218px;background:#14263a;border:1px solid #3a536e;border-radius:7px;padding:7px;box-shadow:0 8px 20px #0004}.match .mtitle{display:flex;justify-content:space-between;font-size:9px;color:#9eb1c6;margin-bottom:5px;letter-spacing:.08em}.slot{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:5px;margin:3px 0}.slot .teamname{background:#091624;border:1px solid #293f57;border-radius:4px;padding:7px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}.slot input{width:34px;background:#081321;border:1px solid #39536e;border-radius:4px;color:white;text-align:center;padding:4px}.slot.winner .teamname{border-color:var(--green);color:var(--green);font-weight:800}.slot.loser .teamname{opacity:.55}.connector{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}.connector path{fill:none;stroke:#64809e;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}.connector path.goldline{stroke:#9b8044}.winnerbox{position:absolute;right:15px;top:310px;z-index:3;width:130px;text-align:center;border:1px dashed #9d803d;border-radius:8px;padding:13px 6px;color:var(--gold);font-weight:800;background:#1c211e}.winnerbox small{display:block;font-size:9px;color:#b7a16d;margin-bottom:5px}.lower-area{border:1px solid #5b4b2c;background:#151b22;border-radius:10px;padding:14px;margin-top:17px}.lower-area h3{margin:0 0 10px;color:var(--gold);font-size:12px;letter-spacing:.14em}.lower-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lower-match{background:#1b2732;border:1px solid #64522c;border-radius:8px;padding:10px}.lower-match h4{font-size:10px;color:#d9bd7b;margin:0 0 8px}.lower-match select{width:100%;margin:3px 0;background:#0b1723;color:white;border:1px solid #5c5138;border-radius:5px;padding:7px}.lower-match .scoreline{display:grid;grid-template-columns:1fr 40px;gap:6px;align-items:center;margin-top:5px}.lower-match input{width:40px;background:#0a1420;color:white;border:1px solid #5c5138;border-radius:5px;padding:6px;text-align:center}.publicbanner{background:linear-gradient(115deg,#123143,#16243b 65%,#352b17);border:1px solid #36556a;border-radius:13px;padding:22px;margin-bottom:16px}.publicbanner h2{font-size:26px;margin:5px 0}.publicbanner p{color:#a9bdd0;margin:0}.matchlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.matchitem{background:#0b1725;border:1px solid #2b4058;border-radius:8px;padding:12px}.matchitem strong{display:block;font-size:10px;color:var(--cyan);margin-bottom:7px}.matchitem .versus{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #203248}.badge{font-size:10px;border-radius:20px;padding:4px 8px;background:#20354a;color:#a9c0d6}.badge.live{background:#3a2428;color:#ffaaaa}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid #263b52}.table th{color:var(--muted);font-size:10px;letter-spacing:.1em}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;right:20px;background:#18372f;border:1px solid #397a60;color:#c8ffe4;border-radius:8px;padding:11px 15px;z-index:30;box-shadow:0 8px 25px #0006}.help{font-size:11px;color:var(--muted);line-height:1.6}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.schedule-row{display:grid;grid-template-columns:1fr 150px 120px;gap:8px;margin:7px 0}
+@media(max-width:950px){.app{grid-template-columns:68px 1fr}.sidebar{padding:18px 8px}.brand{justify-content:center;padding:0}.brandtext,.navlabel,.nav button .navtext,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.nav .ico{font-size:17px}.content{padding:20px 16px}.teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.formgrid,.two-col,.lower-grid,.matchlist{grid-template-columns:1fr}.topbar{padding:0 12px}.content{padding:15px 10px}.heading{align-items:flex-start;flex-direction:column}.teamgrid{grid-template-columns:1fr}.schedule-row{grid-template-columns:1fr 1fr}.schedule-row input:first-child{grid-column:1/-1}}
+.modal-backdrop{position:fixed;inset:0;background:#020711dd;display:none;place-items:center;z-index:80;padding:18px}.modal-backdrop.open{display:grid}.loginbox{width:min(420px,100%);background:#122238;border:1px solid #38516e;border-radius:14px;padding:22px;box-shadow:0 25px 80px #0009}.loginbox h2{margin:0 0 6px}.loginbox p{color:var(--muted);font-size:12px}.loginbox .formgroup{margin:13px 0}.login-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.accessnote{font-size:11px;color:#b5c8dc}.pubstate{font-size:10px;border:1px solid #3b5b70;border-radius:20px;padding:6px 9px;color:#a9d9d1;background:#132a35}.publishbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.admin-only.hidden{display:none!important}</style></head>
+<body><div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">T</div><div class="brandtext"><b>TOURNAMENT</b><small>CENTER · ESPORTS</small></div></div>
+ <div class="nav"><div class="navlabel">WORKSPACE</div>
+  <button class="admin-only hidden" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Dashboard</span></button>
+  <button class="admin-only hidden" data-page="bracket"><span class="ico">⑂</span><span class="navtext">Tournament Bracket</span></button>
+  <button class="admin-only hidden" data-page="teams"><span class="ico">♟</span><span class="navtext">Teams</span></button>
+  <button class="admin-only hidden" data-page="schedule"><span class="ico">▣</span><span class="navtext">Match Schedule</span></button>
+  <button class="admin-only hidden" data-page="results"><span class="ico">◉</span><span class="navtext">Results & Standings</span></button>
+  <div class="navlabel" style="margin-top:18px">VIEW</div>
+  <button data-page="public"><span class="ico">◎</span><span class="navtext">Public Page</span></button>
+  <button class="admin-only hidden" data-page="settings"><span class="ico">⚙</span><span class="navtext">Settings & Data</span></button>
+ </div>
+ <div class="sidefoot" id="sideStatus">PUBLIC VIEW<br><b style="color:#b9cddd">Hanya melihat bracket yang dipublikasikan panitia.</b></div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">Tournament Center / <b id="crumb">Public Page</b></div><div class="top-actions"><span class="pill" id="gamepill">FREE FIRE + MOBILE LEGENDS</span><span class="pubstate" id="accessState">PUBLIC VIEW</span><button class="btn" id="authBtn" onclick="handleAuthButton()">Admin Login</button><button class="btn primary hidden" id="publishBtn" onclick="publishBracket()">↑ Publikasikan</button></div></div>
+ <div class="content">
+ <section class="page admin-only hidden" id="page-dashboard">
+  <div class="heading"><div><div class="eyebrow">TOURNAMENT OVERVIEW</div><h1 id="dashTitle">Tournament 2026</h1><p>Ringkasan aktivitas dan progres turnamen.</p></div><button class="btn primary" onclick="go('bracket')">Buka bracket →</button></div>
+  <div class="stats"><div class="stat"><label>REGISTERED TEAMS</label><strong id="statTeams">12</strong><small>Peserta terdaftar</small></div><div class="stat"><label>COMPLETED MATCHES</label><strong id="statDone">0</strong><small>Pertandingan selesai</small></div><div class="stat"><label>UPCOMING / PENDING</label><strong id="statPending">0</strong><small>Menunggu hasil</small></div><div class="stat"><label>CHAMPION</label><strong id="statChampion" style="font-size:17px">TBD</strong><small>Pemenang turnamen</small></div></div>
+  <div class="two-col"><div class="panel"><div class="panelhead"><h2>TOURNAMENT SETUP</h2><span class="badge">ADMIN</span></div><div class="formgrid"><div class="formgroup"><label>Nama turnamen</label><input class="field" id="tName" onchange="updateSetting('title',this.value)"></div><div class="formgroup"><label>Game</label><select class="field" id="tGame" onchange="updateSetting('game',this.value)"><option value="both">Free Fire + Mobile Legends</option><option value="ff">Free Fire</option><option value="ml">Mobile Legends</option></select></div><div class="formgroup"><label>Jumlah tim</label><select class="field" id="tSize" onchange="changeSize(this.value)"><option>8</option><option>12</option><option>16</option><option>32</option></select></div></div><p class="help">Mengubah jumlah tim akan membuat ulang slot bracket. Nama tim lama yang masih muat akan dipertahankan.</p></div>
+  <div class="panel"><div class="panelhead"><h2>QUICK ACTIONS</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="go('teams')">＋ Kelola tim</button><button class="btn" onclick="go('schedule')">Atur jadwal</button><button class="btn" onclick="go('settings')">Backup data</button></div><p class="help">Gunakan Admin Mode untuk mengedit data. Public Page hanya menampilkan informasi untuk peserta dan penonton.</p></div></div>
+  <div class="panel"><div class="panelhead"><h2>RECENT MATCH RESULTS</h2><button class="btn" onclick="go('results')">Lihat semua</button></div><div id="recent"></div></div>
+ </section>
+ <section class="page admin-only hidden" id="page-bracket"><div class="heading"><div><div class="eyebrow">COMPETITION TREE</div><h1>Tournament Bracket</h1><p>Bagan 12 tim mengikuti jalur template khusus. Format 8, 16, dan 32 tim memakai bagan gugur otomatis.</p></div><div class="bracket-actions"><button class="btn gold admin-only hidden" onclick="shuffleTeams()">⇄ Acak urutan tim</button><span class="badge" id="bracketFormat">CUSTOM · 12 TEAM TEMPLATE</span></div></div>
+  <div class="panel" style="padding:10px 14px"><span class="help">Masukkan skor pada kotak kanan. Pemenang berpindah otomatis mengikuti jalur pada template. Untuk tim yang turun ke Lower Bracket, alur penempatannya ditentukan pada slot Lower Bracket.</span></div>
+  <div class="bracket-scroll"><div id="bracketSheet"></div></div>
+  <div class="lower-area"><h3>LOWER BRACKET · JALUR KESEMPATAN KEDUA</h3><div class="lower-grid" id="lowerGrid"></div></div>
+ </section>
+ <section class="page admin-only hidden" id="page-teams"><div class="heading"><div><div class="eyebrow">PARTICIPANT MANAGEMENT</div><h1>Teams</h1><p>Kelola nama peserta dan informasi tim.</p></div><div class="team-actions"><button class="btn gold admin-only hidden" onclick="shuffleTeams()">⇄ Acak urutan tim</button><button class="btn primary" onclick="addTeam()">＋ Tambah tim</button></div></div><div class="panel"><div class="panelhead"><h2>REGISTERED TEAMS</h2><span class="badge" id="teamCount">12 TEAMS</span></div><div class="teamgrid" id="teamEditor"></div></div></section>
+ <section class="page admin-only hidden" id="page-schedule"><div class="heading"><div><div class="eyebrow">MATCH OPERATIONS</div><h1>Match Schedule</h1><p>Atur waktu dan status pertandingan.</p></div><button class="btn primary" onclick="addSchedule()">＋ Tambah jadwal</button></div><div class="panel"><div id="scheduleList"></div></div></section>
+ <section class="page admin-only hidden" id="page-results"><div class="heading"><div><div class="eyebrow">RESULTS CENTER</div><h1>Results & Standings</h1><p>Riwayat skor dan daftar hasil pertandingan.</p></div></div><div class="panel"><div id="resultsList"></div></div></section>
+ <section class="page active" id="page-public"><div class="publicbanner"><div class="eyebrow">PUBLIC TOURNAMENT PAGE</div><h2 id="publicTitle">Tournament 2026</h2><p id="publicGame">Free Fire + Mobile Legends · Double Elimination</p></div><div class="stats"><div class="stat"><label>TEAMS</label><strong id="pubTeams">12</strong></div><div class="stat"><label>COMPLETED</label><strong id="pubDone">0</strong></div><div class="stat"><label>UPCOMING</label><strong id="pubPending">0</strong></div><div class="stat"><label>CHAMPION</label><strong id="pubChampion" style="font-size:16px">TBD</strong></div></div><div class="panel"><div class="panelhead"><h2>BRACKET TERPUBLIKASI</h2><span class="badge">PUBLIC VIEW · READ ONLY</span></div><p class="help" id="publishedAt">Menampilkan publikasi terakhir dari panitia.</p><div id="publicBracket" class="bracket-scroll"></div></div><div class="panel"><div class="panelhead"><h2>ANNOUNCEMENTS</h2></div><p id="pubAnnouncement" class="muted">Belum ada pengumuman dari panitia.</p></div></section>
+ <section class="page admin-only hidden" id="page-settings"><div class="heading"><div><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>Settings & Data</h1><p>Atur akses tampilan dan kelola cadangan data turnamen.</p></div></div><div class="two-col"><div class="panel"><div class="panelhead"><h2>TOURNAMENT INFORMATION</h2></div><div class="formgroup"><label>Pengumuman publik</label><textarea class="field" id="announcement" rows="4" onchange="updateSetting('announcement',this.value)"></textarea></div><div class="formgroup" style="margin-top:12px"><label>Status turnamen</label><select class="field" id="tStatus" onchange="updateSetting('status',this.value)"><option>Registration</option><option>Ongoing</option><option>Completed</option></select></div></div><div class="panel"><div class="panelhead"><h2>BACKUP & RESTORE</h2></div><p class="help">Simpan data turnamen sebagai file JSON atau pulihkan dari backup sebelumnya.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="backup()">↓ Export JSON</button><label class="btn" for="restoreFile">↑ Import JSON</label><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div><p class="help" style="margin-top:14px">Mode tanpa database: draft Admin tersimpan di browser panitia. Tombol Publikasikan mengirim pembaruan ke GitHub melalui fungsi server Vercel. Vercel kemudian membuat deployment baru secara otomatis.</p></div></div></section>
+ </div>
+</main></div><div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><form class="loginbox" onsubmit="loginAdmin(event)"><h2 id="loginTitle">Admin Unlock</h2><p>Masukkan username dan password panitia untuk membuka panel pengaturan.</p><div class="formgroup"><label>Username Admin</label><input class="field" id="adminUsername" type="text" autocomplete="username" required placeholder="Username panitia"></div><div class="formgroup"><label>Password Admin</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" required placeholder="Password panitia"></div><div class="login-actions"><button type="button" class="btn" onclick="closeLogin()">Batal</button><button type="submit" class="btn primary">Buka Kunci Admin</button></div><p class="help" id="loginHelp">Login diverifikasi oleh Vercel. Username dan password disimpan sebagai Environment Variables, bukan di dalam kode halaman.</p></form></div><div id="toast" class="toast hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+// Kredensial Admin dan token GitHub hanya disimpan di Environment Variables Vercel.
+const PUBLICATION_FILE = './publication.json';
+
+const defaultState={title:'Tournament 2026',game:'both',size:12,status:'Registration',announcement:'Belum ada pengumuman dari panitia.',teams:Array.from({length:12},(_,i)=>'TEAM '+(i+1)),scores:{},lower:{},schedules:[]};
+let state=structuredClone(defaultState), publishedState=null, admin=false, current='public', publicationTime=null;
+function cloneState(v){return JSON.parse(JSON.stringify(v||defaultState))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3400)}
+function openLogin(){$('loginModal').classList.add('open');$('adminUsername').focus()}
+function closeLogin(){$('loginModal').classList.remove('open')}
+function handleAuthButton(){if(admin)logoutAdmin();else openLogin()}
+function setAccessUI(){
+  $('authBtn').textContent=admin?'Kunci Admin':'Admin Login';
+  $('publishBtn').classList.toggle('hidden',!admin);
+  $('accessState').textContent=admin?'ADMIN · DRAFT':'PUBLIC VIEW';
+  document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',!admin));
+  $('sideStatus').innerHTML=admin?'ADMIN MODE<br><b style="color:#b9cddd">Draft tersimpan di browser. Publikasikan untuk memperbarui data publik di website.</b>':'PUBLIC VIEW<br><b style="color:#b9cddd">Pengunjung hanya dapat melihat data yang sudah dipublikasikan.</b>';
+}
+function go(page){if(!admin&&page!=='public')page='public';current=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('crumb').textContent=page.replace(/^\w/,c=>c.toUpperCase());render()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function save(){if(!admin)return;localStorage.setItem('tc_draft_state',JSON.stringify(state));}
+async function loginAdmin(event){
+  event.preventDefault();
+  const username=$('adminUsername').value.trim(),password=$('adminPassword').value;
+  const submit=event.submitter;
+  if(submit){submit.disabled=true;submit.textContent='Memeriksa...'}
+  try{
+    const response=await fetch('/api/admin-login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(result.error||'Login Admin gagal.');
+    admin=true;
+    try{state=cloneState(JSON.parse(localStorage.getItem('tc_draft_state'))||publishedPayload()||defaultState)}catch(_){state=cloneState(defaultState)}
+    $('adminPassword').value='';closeLogin();setAccessUI();go('dashboard');toast('Admin berhasil dibuka. Draft tetap tersimpan di browser ini.');
+  }catch(error){toast(error.message||'Tidak dapat menghubungi layanan Admin.');$('adminPassword').value='';}
+  finally{if(submit){submit.disabled=false;submit.textContent='Buka Kunci Admin'}}
+}
+function publishedPayload(){return publishedState?.data||publishedState||null}
+async function logoutAdmin(){
+  try{await fetch('/api/admin-logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});}catch(_){ }
+  admin=false;sessionStorage.removeItem('tc_admin_unlocked');state=cloneState(publishedPayload()||defaultState);setAccessUI();go('public');toast('Mode Admin dikunci kembali.');
+}
+async function publishBracket(){
+  if(!admin){toast('Buka kunci Admin terlebih dahulu.');return}
+  const btn=$('publishBtn'),oldText=btn.textContent;
+  btn.disabled=true;btn.textContent='Mengirim...';
+  try{
+    const response=await fetch('/api/publish',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:cloneState(state)})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok){
+      if(response.status===401){admin=false;setAccessUI();go('public');}
+      throw new Error(result.error||'Publikasi gagal.');
+    }
+    publishedState=result.publication;publicationTime=result.publication.published_at;
+    localStorage.setItem('tc_public_cache',JSON.stringify(publishedState));
+    render();
+    toast('Berhasil dikirim ke GitHub! Vercel sedang memperbarui website publik.');
+  }catch(error){toast(error.message||'Publikasi gagal. Periksa koneksi lalu coba lagi.');}
+  finally{btn.disabled=false;btn.textContent=oldText;}
+}
+function updateSetting(k,v){if(!admin)return;state[k]=v;save();render()}
+function hasRecordedScores(){return Object.values(state.scores||{}).some(pair=>Array.isArray(pair)&&pair.some(v=>v!==''&&v!==null&&v!==undefined));}
+function clearMatchScores(){state.scores={};state.lower={};}
+function changeSize(v){
+  if(!admin)return;
+  const n=Number(v);
+  if(!Number.isInteger(n)||n<8||n>32)return toast('Jumlah tim harus antara 8 sampai 32.');
+  if(hasRecordedScores()&&!confirm('Mengubah jumlah tim akan menghapus semua skor agar jalur pertandingan tidak salah. Lanjutkan?')){$('tSize').value=state.size;return;}
+  const old=[...state.teams];state.size=n;state.teams=Array.from({length:n},(_,i)=>old[i]||'TEAM '+(i+1));clearMatchScores();save();render();toast('Slot peserta diperbarui menjadi '+n+' tim.');
+}
+function addTeam(){
+  if(!admin)return;
+  if(state.teams.length>=32)return toast('Maksimal 32 tim');
+  if(hasRecordedScores()&&!confirm('Menambah tim akan mengatur ulang bracket dan menghapus skor yang sudah tercatat. Lanjutkan?'))return;
+  state.teams.push('TEAM '+(state.teams.length+1));state.size=state.teams.length;clearMatchScores();save();render();toast('Tim ditambahkan. Periksa kembali susunan bracket.');
+}
+function shuffleTeams(){
+  if(!admin)return;
+  if(state.teams.length<2)return toast('Minimal dua tim untuk diacak.');
+  if(hasRecordedScores()&&!confirm('Pengacakan mengubah pasangan pertandingan dan akan menghapus seluruh skor. Lanjutkan?'))return;
+  const before=state.teams.join('\u0000');
+  const shuffled=[...state.teams];
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  if(shuffled.join('\u0000')===before&&shuffled.length>1)shuffled.push(shuffled.shift());
+  state.teams=shuffled;clearMatchScores();save();render();toast('Urutan '+state.teams.length+' tim berhasil diacak. Periksa bracket sebelum publikasi.');
+}
+function updateTeamName(index,value){
+  if(!admin)return;
+  const next=String(value||'').trim();
+  if(!next){toast('Nama tim tidak boleh kosong.');render();return;}
+  if(next===state.teams[index])return;
+  if(hasRecordedScores()&&!confirm('Mengubah nama tim akan menghapus skor agar hasil lama tidak salah melekat ke tim baru. Lanjutkan?')){render();return;}
+  state.teams[index]=next;clearMatchScores();save();render();
+}
+function teamInput(){return state.teams.map((t,i)=>`<div class="teamrow"><span class="num">${String(i+1).padStart(2,'0')}</span><input value="${esc(t)}" aria-label="Nama tim ${i+1}" onchange="updateTeamName(${i},this.value)"></div>`).join('')}
+function addTeam(){if(!admin)return;if(state.teams.length>=32)return toast('Maksimal 32 tim');state.teams.push('TEAM '+(state.teams.length+1));state.size=state.teams.length;save();render()}
+function teamInput(){return state.teams.map((t,i)=>`<div class="teamrow"><span class="num">${String(i+1).padStart(2,'0')}</span><input value="${esc(t)}" aria-label="Nama tim ${i+1}" onchange="state.teams[${i}]=this.value;save();render()"></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getScore(id){return state.scores[id]||['','']}
+function downstreamMatches(id){
+  if(state.size===12){
+    const map={m0:['q1','semi','final'],m1:['q1','semi','final'],m2:['q2','semi','final'],m3:['q2','semi','final'],m4:['lower','final'],m5:['lower','final'],q1:['semi','final'],q2:['semi','final'],semi:['final'],lower:['final']};
+    return map[id]||[];
+  }
+  const match=/^g(\d+)_(\d+)$/.exec(id);if(!match)return [];
+  const round=Number(match[1]),index=Number(match[2]),out=[];
+  let r=round+1,i=Math.floor(index/2);
+  while(r<Math.ceil(Math.log2(state.size))){out.push(`g${r}_${i}`);i=Math.floor(i/2);r++;}
+  return out;
+}
+function setScore(id,n,v){
+  if(!admin)return;
+  if(v!==''&&(!Number.isInteger(Number(v))||Number(v)<0))return toast('Skor harus berupa bilangan bulat 0 atau lebih.');
+  state.scores[id]=state.scores[id]||['',''];
+  if(state.scores[id][n]===String(v))return;
+  state.scores[id][n]=v;
+  downstreamMatches(id).forEach(child=>{delete state.scores[child];});
+  save();render();
+}
+function outcome(id,a,b){
+  if(a==='BYE'&&b&&b!=='BYE')return {w:b,l:'',bye:true};
+  if(b==='BYE'&&a&&a!=='BYE')return {w:a,l:'',bye:true};
+  const s=getScore(id);
+  if(!a||!b||a==='TBD'||b==='TBD'||a==='BYE'||b==='BYE'||s[0]===''||s[1]===''||+s[0]===+s[1])return {w:'',l:''};
+  return +s[0]>+s[1]?{w:a,l:b}:{w:b,l:a};
+}
+function W(id,a,b){return outcome(id,a,b).w}function L(id,a,b){return outcome(id,a,b).l}
+function matchCard(id,label,a,b,x,y){
+  const s=getScore(id),r=outcome(id,a,b),editable=admin;
+  return `<div class="match" data-match-id="${esc(id)}" style="left:${x}px;top:${y}px"><div class="mtitle"><b>${esc(label)}</b><span>${r.bye?'BYE':r.w?'DONE':'PENDING'}</span></div>${slot(id,0,a,s[0],!!r.w&&r.w===a,editable)}${slot(id,1,b,s[1],!!r.w&&r.w===b,editable)}</div>`;
+}
+function slot(id,n,name,score,win,editable){
+  const available=!!String(name||'').trim()&&name!=='TBD'&&name!=='BYE';
+  const input=editable?`<input type="number" min="0" step="1" inputmode="numeric" aria-label="Skor ${n+1}" value="${esc(score)}" ${available?'':'disabled title="Menunggu peserta"'} onchange="setScore('${esc(id)}',${n},this.value)">`:`<div class="teamname" style="text-align:center">${score===''?'–':esc(score)}</div>`;
+  return `<div class="slot ${win?'winner':''}" data-slot="${n}"><div class="teamname" title="${esc(name||'TBD')}">${esc(name||'TBD')}</div>${input}</div>`;
+}
+
+function build12(){
+  const t=state.teams;
+  const matches=Array.from({length:6},(_,i)=>[t[i*2]||'',t[i*2+1]||'']);
+  const winners=matches.map((pair,i)=>W('m'+i,...pair));
+  const q1=[winners[0],winners[1]],q2=[winners[2],winners[3]];
+  const semi=[W('q1',...q1),W('q2',...q2)];
+  const lowerPair=[winners[4],winners[5]];
+  const lowerWinner=W('lower',...lowerPair);
+  const semiWinner=W('semi',...semi);
+  const finalPair=[semiWinner,lowerWinner];
+  const champion=W('final',...finalPair);
+  const width=1320,height=720;
+  const stages=`<div class="stage" style="left:20px;top:12px">UPPER BRACKET</div><div class="stage" style="left:300px;top:12px">QUARTER BRACKET</div><div class="stage" style="left:590px;top:12px">SEMI FINAL</div><div class="stage" style="left:875px;top:12px">FINAL</div><div class="stage lowerstage" style="left:590px;top:520px">LOWER PATH</div>`;
+  let cards=matches.map((pair,i)=>matchCard('m'+i,'MATCH '+(i+1),...pair,12,45+i*105)).join('');
+  cards+=matchCard('q1','QUARTER 1',...q1,300,95)+matchCard('q2','QUARTER 2',...q2,300,320);
+  cards+=matchCard('semi','SEMI FINAL',...semi,590,210)+matchCard('lower','LOWER MATCH',...lowerPair,590,550);
+  cards+=matchCard('final','FINAL',...finalPair,875,300);
+  return `<div class="bracket-sheet bracket-canvas" data-bracket-type="12" style="width:${width}px;height:${height}px">${stages}${cards}<div class="winnerbox" style="left:1130px;right:auto;top:310px"><small>TOURNAMENT WINNER</small>${esc(champion||'TBD')}</div></div>`;
+}
+function stageNames(rounds){if(rounds===3)return ['QUARTER FINAL','SEMI FINAL','GRAND FINAL'];if(rounds===4)return ['ROUND OF 16','QUARTER FINAL','SEMI FINAL','GRAND FINAL'];return ['ROUND OF 32','ROUND OF 16','QUARTER FINAL','SEMI FINAL','GRAND FINAL']}
+function genericRounds(){
+  const teamCount=state.size,capacity=2**Math.ceil(Math.log2(teamCount)),roundCount=Math.log2(capacity),rounds=[],centers=[];
+  const firstMatchCount=capacity/2,byeCount=capacity-teamCount;
+  const byeMatches=new Set();
+  for(let b=0;b<byeCount;b++)byeMatches.add(Math.floor((b+0.5)*firstMatchCount/byeCount));
+  let teamIndex=0;
+  for(let r=0;r<roundCount;r++){
+    const matches=[],count=capacity/Math.pow(2,r+1);
+    for(let i=0;i<count;i++){
+      const id=`g${r}_${i}`;let a,b;
+      if(r===0){
+        a=state.teams[teamIndex++]||'BYE';
+        if(byeMatches.has(i))b='BYE';
+        else b=state.teams[teamIndex++]||'BYE';
+      }else{const prev=rounds[r-1];a=W(prev[i*2].id,prev[i*2].a,prev[i*2].b);b=W(prev[i*2+1].id,prev[i*2+1].a,prev[i*2+1].b);}
+      matches.push({id,a,b});
+    }
+    rounds.push(matches);
+  }
+  const top=112,rowGap=116;
+  for(let r=0;r<roundCount;r++)centers[r]=rounds[r].map((_,i)=>r===0?top+i*rowGap:(centers[r-1][i*2]+centers[r-1][i*2+1])/2);
+  return {rounds,centers,roundCount,rowGap,capacity,byeCount};
+}
+function buildGeneric(){
+  const {rounds,centers,roundCount}=genericRounds(),names=stageNames(roundCount),x0=24,colGap=250,cardW=218;
+  const lastCenter=centers[0][centers[0].length-1],height=Math.max(260,lastCenter+76),width=x0+(roundCount-1)*colGap+cardW+190;
+  let heads=names.map((name,r)=>`<div class="stage" style="left:${x0+r*colGap}px;top:12px">${name}</div>`).join('');
+  let cards='';
+  rounds.forEach((matches,r)=>matches.forEach((m,i)=>{cards+=matchCard(m.id,`${names[r]} · ${i+1}`,m.a,m.b,x0+r*colGap,centers[r][i]-52);}));
+  const finalMatch=rounds[roundCount-1][0],champ=W(finalMatch.id,finalMatch.a,finalMatch.b);
+  const winner=`<div class="winnerbox" style="left:${x0+roundCount*colGap+4}px;right:auto;top:${centers[roundCount-1][0]-29}px"><small>CHAMPION</small>${esc(champ||'TBD')}</div>`;
+  return `<div class="help" style="padding:0 0 12px">Format ${state.size} tim · Single Elimination · ${state.size-1} pertandingan · Pemenang otomatis maju setelah skor lengkap.</div><div class="bracket-sheet bracket-canvas" data-bracket-type="single" style="width:${width}px;height:${height}px">${heads}${cards}${winner}</div>`;
+}
+function bracketConnections(size){
+  if(size===12)return [
+    ['m0','q1',0],['m1','q1',1],['m2','q2',0],['m3','q2',1],
+    ['q1','semi',0],['q2','semi',1],['m4','lower',0],['m5','lower',1],
+    ['semi','final',0],['lower','final',1,'goldline']
+  ];
+  const capacity=2**Math.ceil(Math.log2(size)),roundCount=Math.log2(capacity),rounds=[];
+  for(let r=0;r<roundCount;r++){
+    const count=capacity/Math.pow(2,r+1);
+    rounds.push(Array.from({length:count},(_,i)=>`g${r}_${i}`));
+  }
+  const edges=[];
+  for(let r=0;r<rounds.length-1;r++)rounds[r].forEach((id,i)=>edges.push([id,rounds[r+1][Math.floor(i/2)],i%2]));
+  return edges;
+}
+function drawBracketConnectors(host,size){
+  if(!host)return;
+  const canvas=host.querySelector('.bracket-canvas');if(!canvas)return;
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  canvas.querySelector('.connector')?.remove();
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('class','connector');svg.setAttribute('viewBox',`0 0 ${Math.round(rect.width)} ${Math.round(rect.height)}`);
+  svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+  const cRect=canvas.getBoundingClientRect();
+  for(const edge of bracketConnections(size)){
+    const [fromId,toId,toSlot,klass]=edge;
+    const from=canvas.querySelector(`[data-match-id="${fromId}"]`),to=canvas.querySelector(`[data-match-id="${toId}"]`);
+    if(!from||!to)continue;
+    const sourceRect=from.getBoundingClientRect(),targetRect=to.getBoundingClientRect();
+    const targetSlot=to.querySelector(`.slot[data-slot="${toSlot}"]`);
+    if(!targetSlot)continue;
+    const slotRect=targetSlot.getBoundingClientRect();
+    const x1=sourceRect.right-cRect.left,y1=sourceRect.top+sourceRect.height/2-cRect.top;
+    const x2=targetRect.left-cRect.left,y2=slotRect.top+slotRect.height/2-cRect.top;
+    const mid=x1+Math.max(18,(x2-x1)*.52);
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',`M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);
+    if(klass)path.setAttribute('class',klass);
+    svg.appendChild(path);
+  }
+  canvas.prepend(svg);
+}
+function scheduleConnectorDraw(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(current==='bracket'&&admin)drawBracketConnectors($('bracketSheet'),state.size);
+    if(current==='public')drawBracketConnectors($('publicBracket'),Number((publishedPayload()||{}).size||12));
+  }));
+}
+function genericChampion(){const {rounds}=genericRounds(),f=rounds[rounds.length-1][0];return W(f.id,f.a,f.b)||'TBD'}
+function renderBracket(){
+  if(state.size===12){
+    $('bracketSheet').innerHTML=build12();
+    const t=state.teams,m=Array.from({length:6},(_,i)=>[t[i*2],t[i*2+1]]),w=m.map((pair,i)=>W('m'+i,...pair));
+    const q1=[w[0],w[1]],q2=[w[2],w[3]],semi=[W('q1',...q1),W('q2',...q2)],lower=[w[4],w[5]];
+    $('lowerGrid').innerHTML=`<div class="lower-match"><h4>LOWER MATCH</h4><p class="help">Pemenang Match 5 dan Match 6 masuk ke jalur bawah.</p><b>${esc(W('lower',...lower)||'Menunggu hasil')}</b></div><div class="lower-match"><h4>FINAL PATH</h4><p class="help">Pemenang Semi Final bertemu pemenang Lower Match.</p><b>${esc(W('final',W('semi',...semi),W('lower',...lower))||'Menunggu hasil')}</b></div>`;
+  }else{
+    $('bracketSheet').innerHTML=buildGeneric();
+    $('lowerGrid').innerHTML='<div class="empty">Format 8, 16, dan 32 tim menggunakan bagan Single Elimination.</div>';
+  }
+  scheduleConnectorDraw();
+}
+function addSchedule(){if(!admin)return;state.schedules.push({match:'Match '+(state.schedules.length+1),time:'',status:'Upcoming'});save();render()}
+function renderSchedule(){$('scheduleList').innerHTML=state.schedules.length?state.schedules.map((s,i)=>`<div class="schedule-row"><input class="field" value="${esc(s.match)}" onchange="state.schedules[${i}].match=this.value;save()"><input class="field" type="datetime-local" value="${esc(s.time)}" onchange="state.schedules[${i}].time=this.value;save()"><select class="field" onchange="state.schedules[${i}].status=this.value;save()"><option ${s.status==='Upcoming'?'selected':''}>Upcoming</option><option ${s.status==='Live'?'selected':''}>Live</option><option ${s.status==='Completed'?'selected':''}>Completed</option></select></div>`).join(''):'<div class="empty">Belum ada jadwal. Klik Tambah jadwal untuk membuat pertandingan.</div>'}
+function allResults(){let ids=Object.keys(state.scores);return ids.filter(id=>state.scores[id][0]!==''&&state.scores[id][1]!==''&&+state.scores[id][0]!==+state.scores[id][1])}
+function championName(){if(state.size===12){let t=state.teams,m=Array.from({length:6},(_,i)=>[t[i*2],t[i*2+1]]),w=m.map((p,i)=>W('m'+i,...p)),q1=[w[0],w[1]],q2=[w[2],w[3]],semi=[W('q1',...q1),W('q2',...q2)],final=[W('semi',...semi),W('lower',w[4],w[5])];return W('final',...final)||'TBD'}return genericChampion()}
+function renderResults(){let rows=allResults();$('resultsList').innerHTML=rows.length?`<table class="table"><thead><tr><th>MATCH</th><th>SCORE</th><th>STATUS</th></tr></thead><tbody>${rows.map(id=>`<tr><td>${esc(id.toUpperCase())}</td><td>${state.scores[id].join(' – ')}</td><td><span class="badge">Completed</span></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Belum ada hasil pertandingan yang selesai.</div>'}
+function render(){let done=allResults().length,pending=Math.max(0,state.size-1-done),champ=championName();$('statTeams').textContent=state.size;$('statDone').textContent=done;$('statPending').textContent=pending;$('statChampion').textContent=champ;$('dashTitle').textContent=state.title;$('gamepill').textContent=gameLabel();$('tName').value=state.title;$('tGame').value=state.game;const sizeSelect=$('tSize');if(!Array.from(sizeSelect.options).some(o=>Number(o.value||o.textContent)===Number(state.size))){const customOption=document.createElement('option');customOption.value=state.size;customOption.textContent=state.size+' TIM (CUSTOM)';sizeSelect.appendChild(customOption);}sizeSelect.value=state.size;$('announcement').value=state.announcement;$('tStatus').value=state.status;$('teamEditor').innerHTML=teamInput();$('teamCount').textContent=state.size+' TEAMS';$('recent').innerHTML=done?allResults().slice(-5).map(id=>`<div class="versus" style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #263b52"><span>${esc(id.toUpperCase())}</span><b>${state.scores[id].join(' : ')}</b></div>`).join(''):'<div class="empty">Belum ada pertandingan selesai.</div>';$('bracketFormat').textContent=state.size===12?'CUSTOM · 12 TEAM TEMPLATE':'SINGLE ELIMINATION · '+state.size+' TEAMS';renderBracket();renderSchedule();renderResults();renderPublic()}
+function gameLabel(){return state.game==='ff'?'FREE FIRE':state.game==='ml'?'MOBILE LEGENDS':'FREE FIRE + MOBILE LEGENDS'}
+function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tournament-center-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup berhasil dibuat')}
+function restore(e){if(!admin)return;let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.teams||!d.scores)throw 0;state={...defaultState,...d};state.teams=Array.isArray(state.teams)?state.teams.slice(0,32):defaultState.teams.slice();state.size=state.teams.length;if(![8,12,16,32].includes(state.size)&&state.size<8)throw 0;save();render();toast('Data berhasil dipulihkan')}catch(_){toast('File backup tidak valid')}};r.readAsText(f)}
+function renderPublic(){
+  if(!publishedState||!publishedPayload()){$('publicTitle').textContent='Turnamen belum dipublikasikan';$('publicGame').textContent='Panitia belum mengunggah publikasi bracket.';$('pubTeams').textContent='–';$('pubDone').textContent='–';$('pubPending').textContent='–';$('pubChampion').textContent='–';$('pubAnnouncement').textContent='Belum ada pengumuman publik.';$('publicBracket').innerHTML='<div class="empty">Panitia belum mempublikasikan bracket. Silakan periksa kembali nanti.</div>';$('publishedAt').textContent='Belum ada file publication.json yang dipublikasikan.';return}
+  const oldState=state,oldAdmin=admin;state=cloneState(publishedPayload());admin=false;
+  let done=allResults().length,pending=Math.max(0,state.size-1-done),champ=championName();$('publicTitle').textContent=state.title;$('publicGame').textContent=gameLabel()+' · '+state.size+' Teams · '+state.status;$('pubTeams').textContent=state.size;$('pubDone').textContent=done;$('pubPending').textContent=pending;$('pubChampion').textContent=champ;$('pubAnnouncement').textContent=state.announcement;
+  $('publicBracket').innerHTML=state.size===12?build12():buildGeneric();
+  if(current==='public')scheduleConnectorDraw();
+  const stamp=publicationTime||publishedState?.published_at;$('publishedAt').textContent=stamp?'Publikasi terakhir: '+new Date(stamp).toLocaleString('id-ID'):'Menampilkan file publication.json.';
+  state=oldState;admin=oldAdmin;
+}
+async function loadPublished(){
+  try{const response=await fetch(PUBLICATION_FILE+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Belum ada file publikasi di hosting');const payload=await response.json();if(payload&&payload.data&&payload.data.teams){publishedState=payload;publicationTime=payload.published_at||null;localStorage.setItem('tc_public_cache',JSON.stringify(payload));return}}
+  catch(err){console.info('Menggunakan cache lokal publikasi:',err.message)}
+  try{const cache=JSON.parse(localStorage.getItem('tc_public_cache')||'null');if(cache&&cache.data&&cache.data.teams){publishedState=cache;publicationTime=cache.published_at||null;return}}catch(_){ }
+  publishedState=null;publicationTime=null;
+}
+async function init(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('tc_draft_state')||'null')}catch(_){ }
+  sessionStorage.removeItem('tc_admin_unlocked');
+  try{
+    const response=await fetch('/api/admin-session',{method:'GET',credentials:'same-origin',cache:'no-store'});
+    const result=await response.json().catch(()=>({}));
+    admin=Boolean(response.ok&&result.authenticated);
+  }catch(_){admin=false;}
+  await loadPublished();
+  if(admin)state=cloneState(saved||publishedPayload()||defaultState);
+  else state=cloneState(publishedPayload()||defaultState);
+  setAccessUI();go(admin?'dashboard':'public');
+}
+window.addEventListener('resize',()=>{if(current==='bracket'&&admin) scheduleConnectorDraw();if(current==='public')scheduleConnectorDraw();});
+init();
+</script></body></html>

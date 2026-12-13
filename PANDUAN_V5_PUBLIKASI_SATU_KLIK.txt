@@ -1,0 +1,99 @@
+TOURNAMENT CENTER V5 — PUBLIKASI SATU KLIK (TANPA DATABASE)
+
+APA YANG BERUBAH
+- Tombol Publikasikan tidak lagi mengunduh publication.json.
+- Tombol mengirim data ke Vercel Function /api/publish.
+- Vercel Function memakai GitHub API untuk memperbarui publication.json di repository ExYonStore/newbracke pada branch main.
+- Commit baru ke main akan memicu deployment Vercel. Pengunjung melihat file publikasi setelah deployment produksi selesai.
+- Draft Admin tetap disimpan di browser panitia. Tidak ada database.
+- Login Admin kini diverifikasi oleh server Vercel. Username/password tidak ditanam di index.html.
+
+STRUKTUR FILE YANG HARUS ADA DI ROOT REPOSITORY
+newbracke/
+  index.html                  (ganti dengan index.html dari paket ini)
+  publication.json            (PERTAHANKAN file yang sudah ada)
+  api/
+    admin-login.js
+    admin-session.js
+    admin-logout.js
+    publish.js
+  lib/
+    admin-auth.js
+  .gitignore                  (opsional; jangan commit file .env)
+
+BAGIAN A — PASANG FILE KE GITHUB
+1. Ekstrak Tournament_Center_V5_One_Click.zip di komputer.
+2. Buka repository https://github.com/ExYonStore/newbracke.
+3. Ganti index.html lama dengan index.html dari paket V5.
+4. Buat folder api dan tambahkan empat file .js persis seperti struktur di atas.
+5. Buat folder lib dan tambahkan lib/admin-auth.js.
+6. Jangan menghapus atau mengganti publication.json yang sudah ada.
+7. Commit semua perubahan ke branch main.
+
+Jika memakai GitHub web editor, gunakan Add file > Create new file, lalu masukkan path termasuk folder, misalnya api/admin-login.js. Salin isi file yang sesuai dari folder paket. Ulangi untuk setiap file.
+
+BAGIAN B — BUAT GITHUB FINE-GRAINED PERSONAL ACCESS TOKEN
+1. Buka GitHub > avatar > Settings.
+2. Buka Developer settings > Personal access tokens > Fine-grained tokens.
+3. Pilih Generate new token.
+4. Token name: Tournament Center Publisher.
+5. Resource owner: ExYonStore.
+6. Repository access: Only select repositories > pilih newbracke.
+7. Repository permissions: Contents = Read and write. Metadata read-only biasanya diberikan otomatis.
+8. Atur masa berlaku token, lalu Generate token.
+9. Salin token saat ditampilkan. Simpan dengan aman. Jangan masukkan token ke HTML, GitHub repository, atau chat.
+
+BAGIAN C — TAMBAHKAN ENVIRONMENT VARIABLES DI VERCEL
+1. Buka Vercel Dashboard.
+2. Pilih project newbracke.
+3. Buka Settings > Environment Variables.
+4. Tambahkan variabel berikut satu per satu. Pilih Production (dan Preview jika diperlukan).
+
+ADMIN_USERNAME = username admin pilihan panitia
+ADMIN_PASSWORD = password admin yang kuat dan unik
+AUTH_SECRET = string acak minimal 32 karakter (disarankan 64 karakter)
+GITHUB_TOKEN = Fine-grained token dari Bagian B
+GITHUB_OWNER = ExYonStore
+GITHUB_REPO = newbracke
+GITHUB_BRANCH = main
+GITHUB_FILE_PATH = publication.json
+
+Cara membuat AUTH_SECRET di Windows PowerShell:
+([guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N'))
+Salin hasilnya ke nilai AUTH_SECRET. Jangan mengirim hasil tersebut kepada siapa pun.
+
+PENTING:
+- Isi ADMIN_USERNAME dan ADMIN_PASSWORD di Vercel saja. Tidak perlu mengedit kredensial di index.html.
+- Jangan pernah membagikan GITHUB_TOKEN atau AUTH_SECRET.
+- Fine-grained token harus dibatasi hanya ke repository newbracke dan diberi Contents: Read and write.
+- Jika token kedaluwarsa/dicabut, buat token baru dan ganti GITHUB_TOKEN di Vercel.
+
+BAGIAN D — REDEPLOY
+1. Setelah semua Environment Variables disimpan, buka tab Deployments project newbracke.
+2. Pilih deployment terbaru dari commit V5, lalu pilih Redeploy jika deployment tersebut dimulai sebelum variabel disimpan.
+3. Tunggu status Ready.
+
+BAGIAN E — UJI PUBLIKASI
+1. Buka https://newbracke.vercel.app.
+2. Klik Admin Login dan gunakan ADMIN_USERNAME serta ADMIN_PASSWORD yang dimasukkan di Vercel.
+3. Ubah nama satu tim sebagai tes (jangan acak / hapus skor turnamen aktif kecuali memang diinginkan).
+4. Klik Publikasikan satu kali.
+5. Jika berhasil, tampil pesan bahwa data dikirim ke GitHub dan Vercel sedang memperbarui website.
+6. Buka GitHub repository dan pastikan publication.json menerima commit baru.
+7. Setelah deployment Vercel berstatus Ready, buka website publik dengan hard refresh (Ctrl+F5) atau tab incognito. Pastikan data terbaru terlihat.
+
+PENYELESAIAN MASALAH
+- 404 pada /api/admin-login atau /api/publish: pastikan empat file api/*.js dan folder lib sudah di root repository, lalu periksa deployment terakhir.
+- 503 Environment Variable belum diatur: periksa semua variabel di Bagian C, lalu redeploy.
+- Login gagal: cocokkan username/password persis dengan variabel Vercel.
+- GitHub 401/403: token salah/kedaluwarsa, resource owner salah, atau Contents Read and write belum diberikan.
+- GitHub 404: GITHUB_OWNER, GITHUB_REPO, GITHUB_BRANCH, atau GITHUB_FILE_PATH salah; pastikan nama repo ExYonStore/newbracke dan file publication.json ada di root.
+- GitHub 409/422: muat ulang website dan coba sekali lagi; hindari menekan Publikasikan berulang kali saat proses berjalan.
+- Pengunjung belum melihat perubahan: tunggu deployment Vercel dari commit publication.json selesai (Ready), lalu refresh halaman.
+
+BATASAN YANG PERLU DIKETAHUI
+- Ini tanpa database: GitHub menjadi tempat penyimpanan file publikasi, bukan database turnamen.
+- Draft admin hanya ada di browser/perangkat admin yang digunakan. Gunakan browser/perangkat yang sama untuk mengedit draft; gunakan Export JSON sebagai backup sebelum berganti perangkat atau menghapus data browser.
+- Setiap publikasi membuat commit di GitHub dan memicu deployment baru.
+- Endpoint publikasi dilindungi oleh sesi Admin HttpOnly yang ditandatangani di server Vercel. Token GitHub tetap berada di server, tidak dikirim ke browser.
+- Login API memiliki pembatasan percobaan dasar pada setiap instance fungsi, tetapi gunakan password kuat dan jaga akun GitHub/Vercel.
